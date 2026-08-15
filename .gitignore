@@ -1,0 +1,30 @@
+## .NET build artifacts
+bin/
+obj/
+*.user
+
+## IDE
+.vs/
+.idea/
+*.userprefs
+.vscode/
+
+## macOS
+.DS_Store
+
+## NuGet
+*.nupkg
+packages/
+*.lock.json
+
+## Android
+*.apk
+*.aab
+*.keystore
+!*.keystore
+
+## iOS / macOS signing
+*.mobileprovision
+*.cer
+*.p12
+*.pfx
