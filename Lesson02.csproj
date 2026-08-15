@@ -31,7 +31,7 @@
 		<ApplicationTitle>Lesson02</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.lesson02</ApplicationId>
+		<ApplicationId>com.jnick.lesson02</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
@@ -69,6 +69,7 @@
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="Plugin.BLE" Version="3.2.1" />
 	</ItemGroup>
 
 </Project>
