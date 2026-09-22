@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Корневой элемент — ContentPage (страница сканирования).
+    xmlns — стандартное пространство имён MAUI.
+    xmlns:x — пространство имён XAML.
+    xmlns:views — псевдоним для пространства имён с View Bluetooth (нужен для DeviceItemView).
+    xmlns:vm — псевдоним для пространства имён с ViewModel Bluetooth.
+    x:Class — полное имя класса, связанного с этой разметкой.
+    x:DataType — тип контекста привязки.
+    Title — заголовок страницы, видимый в навигационной панели Shell.
+-->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:views="clr-namespace:Lesson02.Presentation.Bluetooth.Views"
@@ -7,28 +17,42 @@
              x:DataType="vm:DevicesScanningViewModel"
              Title="Поиск устройств">
 
+    <!-- Внешняя сетка: 3 строки (панель кнопок — Auto, статус — Auto, список — *),
+         внутренние отступы 16, расстояние между строками 12 -->
     <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+        <!-- Внутренняя сетка для двух кнопок: 2 равных столбца, расстояние между ними 12 -->
         <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <!-- Кнопка запуска/остановки сканирования:
+                 Text — меняется («Сканировать»/«Остановить») через ScanButtonText,
+                 Command — привязка команды переключения сканирования -->
             <Button
                 Text="{Binding ScanButtonText}"
                 Command="{Binding ToggleScanCommand}" />
+            <!-- Кнопка подключения (пока заглушка): вторая колонка, команда ConnectCommand -->
             <Button
                 Grid.Column="1"
                 Text="Подключиться"
                 Command="{Binding ConnectCommand}" />
         </Grid>
 
+        <!-- Label — строка статуса (сообщения об ошибках/предупреждениях):
+             Grid.Row — строка 1, Text — привязка к StatusMessage, размер 13, серый -->
         <Label
             Grid.Row="1"
             Text="{Binding StatusMessage}"
             FontSize="13"
             TextColor="Gray" />
 
+        <!-- CollectionView — виртуализированный список найденных устройств:
+             Grid.Row — растягиваемая строка 2, ItemsSource — коллекция Devices -->
         <CollectionView
             Grid.Row="2"
             ItemsSource="{Binding Devices}">
+            <!-- Описание шаблона одного элемента списка -->
             <CollectionView.ItemTemplate>
+                <!-- DataTemplate — разметка элемента; x:DataType уточняет тип для компиляции -->
                 <DataTemplate x:DataType="vm:DeviceItemViewModel">
+                    <!-- Используем готовый компонент-«карточку» устройства -->
                     <views:DeviceItemView />
                 </DataTemplate>
             </CollectionView.ItemTemplate>

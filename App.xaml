@@ -1,12 +1,24 @@
 ﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<!--
+    Корневой элемент — Application (определяет глобальные ресурсы приложения).
+    xmlns — стандартное пространство имён MAUI.
+    xmlns:x — пространство имён XAML.
+    xmlns:local — псевдоним для пространства имён Lesson02.
+    x:Class — полное имя класса, связанного с этой разметкой.
+-->
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:Lesson02"
              x:Class="Lesson02.App">
+    <!-- Раздел ресурсов приложения -->
     <Application.Resources>
+        <!-- ResourceDictionary — собирает все стили и цвета в одном месте -->
         <ResourceDictionary>
+            <!-- MergedDictionaries — коллекция подключаемых внешних словарей -->
             <ResourceDictionary.MergedDictionaries>
+                <!-- Подключаем Colors.xaml — палитра цветов приложения -->
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <!-- Подключаем Styles.xaml — стили элементов управления по умолчанию -->
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

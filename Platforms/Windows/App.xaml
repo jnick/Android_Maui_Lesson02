@@ -1,4 +1,13 @@
-﻿<maui:MauiWinUIApplication
+﻿<!--
+    Корневой элемент — приложение WinUI (MAUI-вариант).
+    x:Class — полное имя класса, связанного с этой разметкой.
+    Стандартное пространство имён представления WinUI (WPF-style XAML).
+    xmlns:x — пространство имён XAML.
+    xmlns:maui — псевдоним для Microsoft.Maui (нужен для элемента MauiWinUIApplication).
+    xmlns:local — псевдоним для Windows-версии приложения.
+    Тело пустое: ресурсы и стили наследуются из общего MAUI-приложения.
+-->
+<maui:MauiWinUIApplication
     x:Class="Lesson02.WinUI.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"

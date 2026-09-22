@@ -1,8 +1,13 @@
+<!-- Корневой элемент: проект MSBuild/SDK .NET. Microsoft.NET.Sdk — базовый SDK для .NET проектов -->
 <Project Sdk="Microsoft.NET.Sdk">
 
+	<!-- Начало группы свойств проекта -->
 	<PropertyGroup>
+		<!-- Целевая платформа по умолчанию — Android под .NET 10 -->
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
+		<!-- Дополняем список платформ iOS и Mac Catalyst (кроме Linux) -->
 		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+		<!-- Дополняем список платформой Windows (только если сборка идёт на Windows) -->
 		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
 
 		<!-- Note for MacCatalyst:
@@ -12,11 +17,17 @@
 		either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
 		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
 
+		<!-- Тип выходного файла — исполняемое приложение -->
 		<OutputType>Exe</OutputType>
+		<!-- Корневое пространство имён проекта -->
 		<RootNamespace>Lesson02</RootNamespace>
+		<!-- Включить поддержку MAUI -->
 		<UseMaui>true</UseMaui>
+		<!-- Один проект на все платформы (без отдельных проектов на платформу) -->
 		<SingleProject>true</SingleProject>
+		<!-- Автоматические (неявные) директивы using -->
 		<ImplicitUsings>enable</ImplicitUsings>
+		<!-- Включить null-безопасность (nullable reference types) -->
 		<Nullable>enable</Nullable>
 
 		<!-- Enable XAML source generation for faster build times and improved performance.
@@ -27,49 +38,65 @@
 		       <MauiXaml Update="MyPage.xaml" Inflator="Runtime" /> (force runtime inflation) -->
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
-		<!-- Display name -->
+		<!-- Отображаемое название приложения -->
 		<ApplicationTitle>Lesson02</ApplicationTitle>
 
-		<!-- App Identifier -->
+		<!-- Уникальный идентификатор приложения (например, в маркетах) -->
 		<ApplicationId>com.jnick.lesson02</ApplicationId>
 
-		<!-- Versions -->
+		<!-- Версии приложения -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
-		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
+		<!-- Для разработки, упаковки и публикации в Microsoft Store см.: https://aka.ms/MauiTemplateUnpackaged -->
 		<WindowsPackageType>None</WindowsPackageType>
 
+		<!-- Минимальная версия ОС для iOS — 15.0 -->
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<!-- Минимальная версия ОС для Mac Catalyst — 15.0 -->
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+		<!-- Минимальная версия ОС для Android — 21.0 (Android 5.0) -->
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<!-- Минимальная версия ОС для Windows — 10.0.17763.0 -->
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<!-- Минимальная версия платформы для Windows -->
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<!-- Конец группы свойств -->
 	</PropertyGroup>
 
+	<!-- Группа, описывающая ресурсы приложения -->
 	<ItemGroup>
-		<!-- App Icon -->
+		<!-- Иконка приложения (из SVG, с отдельным передним слоем и цветом фона) -->
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
 
-		<!-- Splash Screen -->
+		<!-- Экран-заставка при запуске -->
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
 
-		<!-- Images -->
+		<!-- Все изображения из папки Resources\Images -->
 		<MauiImage Include="Resources\Images\*" />
+		<!-- Для bot-картинки задаём масштабирование при компиляции -->
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
 		
-		<!-- Custom Fonts -->
+		<!-- Кастомные шрифты из папки Resources\Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
 
-		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<!-- Сырые ресурсы (доступны как файлы; убираем префикс "Resources\Raw") -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	<!-- Конец группы ресурсов -->
 	</ItemGroup>
 
+	<!-- Группа с внешними NuGet-пакетами проекта -->
 	<ItemGroup>
+		<!-- CommunityToolkit.Mvvm — упрощает ViewModel (атрибуты ObservableProperty, RelayCommand) -->
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<!-- Сама библиотека MAUI Controls (версию задаёт свойство MauiVersion) -->
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<!-- Логирование в окно отладки -->
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<!-- Plugin.BLE — работа с Bluetooth Low Energy на всех платформах -->
 		<PackageReference Include="Plugin.BLE" Version="3.2.1" />
+	<!-- Конец группы пакетов -->
 	</ItemGroup>
 
+<!-- Конец корневого элемента проекта -->
 </Project>

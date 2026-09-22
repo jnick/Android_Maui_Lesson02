@@ -1,16 +1,28 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Корневой элемент — ContentPage (страница).
+    xmlns — стандартное пространство имён MAUI.
+    xmlns:x — пространство имён XAML (для атрибутов x:Class, x:DataType и т.п.).
+    xmlns:vm — псевдоним для пространства имён с ViewModel главной страницы.
+    x:Class — полное имя класса, связанного с этой разметкой (код-бихайнд).
+    x:DataType — тип контекста привязки (включает проверку привязок на этапе компиляции).
+-->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Lesson02.Presentation.Main.ViewModels"
              x:Class="Lesson02.Presentation.Main.Views.MainPage"
              x:DataType="vm:MainViewModel">
 
+    <!-- Grid — сетка для раскладки элементов по строкам и столбцам (одна ячейка) -->
     <Grid>
+        <!-- Кнопка: при нажатии уводит на страницу поиска устройств -->
         <Button
             Text="Поиск устройств"
             Command="{Binding GoToDevicesScanningCommand}"
             HorizontalOptions="Center"
             VerticalOptions="Center" />
+        <!-- Примечание: Text — текст кнопки, Command — привязка к команде GoToDevicesScanningCommand,
+             HorizontalOptions/VerticalOptions — выравнивание по центру экрана -->
     </Grid>
 
 </ContentPage>

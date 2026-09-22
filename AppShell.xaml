@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Корневой элемент — Shell (каркас навигации приложения).
+    x:Class — полное имя класса, связанного с этой разметкой.
+    xmlns — стандартное пространство имён MAUI.
+    xmlns:x — пространство имён XAML.
+    xmlns:views — псевдоним для пространства имён с View главного экрана.
+    Title — заголовок приложения.
+-->
 <Shell
     x:Class="Lesson02.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -6,6 +14,9 @@
     xmlns:views="clr-namespace:Lesson02.Presentation.Main.Views"
     Title="Lesson02">
 
+    <!-- ShellContent — фиксированный контент приложения на вкладке Home:
+         Title — заголовок пункта, ContentTemplate — шаблон, создающий MainPage,
+         Route — маршрут, по которому доступна страница -->
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate views:MainPage}"

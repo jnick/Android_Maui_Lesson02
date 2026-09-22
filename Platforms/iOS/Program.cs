@@ -1,15 +1,22 @@
-﻿using ObjCRuntime;
+﻿// Подключаем пространство имён ObjCRuntime (для взаимодействия с Objective-C)
+using ObjCRuntime;
+// Подключаем пространство имён UIKit (UIApplication, делегаты iOS)
 using UIKit;
 
+// Пространство имён приложения Lesson02
 namespace Lesson02;
 
+// Точка входа для платформы iOS/iPadOS
 public class Program
 {
-	// This is the main entry point of the application.
+	// Это главная точка входа в приложение (комментарий от шаблона)
 	static void Main(string[] args)
 	{
-		// if you want to use a different Application Delegate class from "AppDelegate"
-		// you can specify it here.
+		// Если вы хотите использовать другой класс делегата приложения вместо "AppDelegate",
+		// вы можете указать его здесь (комментарий от шаблона)
+		// Запускаем стандартный цикл iOS-приложения, передавая AppDelegate как делегата
 		UIApplication.Main(args, null, typeof(AppDelegate));
+		// Конец метода Main
 	}
+	// Конец класса Program
 }
